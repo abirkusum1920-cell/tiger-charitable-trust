@@ -302,7 +302,8 @@ VIEWS.a_deposit = async (preId) => {
   try {
     const s = await rpc("admin_summary");
     const mem = s.members.filter(m => m.pending > 0 || m.id === preId);
-    if (!s.members.length) return screen(h("h2", null, "টাকা জমা নিন"), h("div", { class: "empty" }, "এখনও কোনও টিম সদস্য নেই।"));
+    if (!s.members.length) return screen(h("h2", null, "টাকা জমা নিন"), h("div", { class: "empty" }, "এখনও কোনও টিম সদস্য যোগ করা হয়নি। আগে 'সদস্য' ট্যাব থেকে সদস্য যোগ করুন।"), h("button", { class: "btn", onclick: () => go("members") }, "সদস্য যোগ করতে যান"));
+    if (!mem.length) return screen(h("h2", null, "টাকা জমা নিন"), h("div", { class: "empty" }, "এখন কোনও সদস্যের কাছে বাকি টাকা নেই। সদস্যরা দান সংগ্রহ করলে তবেই তাঁদের নাম এখানে আসবে।"));
     const sel = h("select", { id: "d-mem" }, h("option", { value: "" }, "— সদস্য বেছে নিন —"),
       mem.map(m => h("option", { value: m.id }, m.full_name + " — বাকি " + rupees(m.pending))));
     if (preId) sel.value = preId;
