@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>কৃতজ্ঞতা পত্র — T.I.G.E.R The Charitable Trust</title>
+<meta property="og:title" content="কৃতজ্ঞতা পত্র — T.I.G.E.R The Charitable Trust">
+<meta property="og:description" content="আপনার মূল্যবান দানের জন্য আন্তরিক ধন্যবাদ ও কৃতজ্ঞতা।">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  body{margin:0;background:#f4f6f5;font:16px/1.5 "Hind Siliguri","Noto Sans Bengali",sans-serif;color:#1f2937;text-align:center}
+  main{max-width:560px;margin:0 auto;padding:14px}
+  img{width:100%;height:auto;border-radius:6px;box-shadow:0 2px 10px rgba(0,0,0,.15);background:#fff}
+  .msg{padding:40px 10px;color:#14532d;font-size:18px}
+  .btn{display:block;width:100%;margin:12px 0 0;padding:14px;border:0;border-radius:12px;background:#14532d;color:#fff;font:600 18px "Hind Siliguri",sans-serif;text-decoration:none}
+  .btn.navy{background:#1e3a5f}
+  .note{color:#555;font-size:14px;margin-top:10px}
+</style>
+</head>
+<body>
+<main>
+  <div id="box" class="msg">কৃতজ্ঞতা পত্র তৈরি হচ্ছে…</div>
+  <div id="acts" hidden>
+    <a id="dl" class="btn" download="TIGER-kritagyata-patra.jpg">ছবি সেভ করুন</a>
+    <button id="sh" class="btn navy" type="button" hidden>শেয়ার করুন</button>
+    <p class="note">ছবিটা চেপে ধরেও সেভ করতে পারেন।</p>
+  </div>
+</main>
+<script src="common.js"></script>
+<script>
+async function drawReceipt(r) {
+  const W = 1080, H = 1350, c = document.createElement("canvas"); c.width = W; c.height = H;
+  const g = c.getContext("2d");
+  const F = '"Hind Siliguri","Noto Sans Bengali",sans-serif';
+  try { await Promise.all([document.fonts.load("600 56px " + F, "অআ"), document.fonts.load("400 28px " + F, "অআ")]); } catch {}
+  const bg = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = "template.jpg"; });
+  g.drawImage(bg, 0, 0, W, H);
+  const C = (t, y, font, col, maxW) => {
+    g.font = font; g.fillStyle = col; g.textAlign = "center";
+    if (maxW) { let sz = parseInt(font.match(/(\d+)px/)[1]); while (g.measureText(t).width > maxW && sz > 18) { sz -= 2; g.font = font.replace(/\d+px/, sz + "px"); } }
+    g.fillText(t, W / 2, y);
+  };
+  C(r.donor_name, 650, "600 56px " + F, "#0f3d2a", 900);
+  C(rupees(r.amount_paise), 800, "600 72px " + F, "#7a1d2e", 900);
+  C("সাধারণ দান · " + fmtLong(r.donation_date), 856, "400 28px " + F, "#3d382c", 900);
+  C("রসিদ নং " + r.receipt_no, 898, "400 24px " + F, "#5b5546", 900);
+  g.textAlign = "left"; g.font = "400 24px " + F; g.fillStyle = "#3d382c";
+  g.fillText("তারিখ: " + fmtLong(r.issued_on), 110, 1140);
+  return new Promise((ok, no) => c.toBlob(b => b ? ok(b) : no(new Error("blob")), "image/jpeg", 0.92));
+}
+(async () => {
+  const box = document.getElementById("box");
+  const t = new URLSearchParams(location.search).get("t") || "";
+  if (!/^[0-9a-f-]{36}$/i.test(t)) { box.textContent = "রসিদের লিংকটা সঠিক নয়।"; return; }
+  let r;
+  try {
+    r = await rawFetch(SB_URL + "/rest/v1/rpc/get_receipt", { method: "POST", headers: { apikey: SB_KEY, "Content-Type": "application/json" }, body: JSON.stringify({ p_token: t }) });
+  } catch (e) { box.textContent = e && e.offline ? "ইন্টারনেট সংযোগ নেই। একটু পরে আবার খুলুন।" : "রসিদ খোলা যাচ্ছে না। একটু পরে আবার চেষ্টা করুন।"; return; }
+  if (!r) { box.textContent = "এই রসিদটি আর বৈধ নেই। T.I.G.E.R The Charitable Trust-এ যোগাযোগ করুন: 9832899309"; return; }
+  try {
+    const blob = await drawReceipt(r);
+    const url = URL.createObjectURL(blob);
+    const img = new Image(); img.alt = "কৃতজ্ঞতা পত্র — " + r.donor_name; img.src = url;
+    box.className = ""; box.textContent = ""; box.appendChild(img);
+    const dl = document.getElementById("dl"); dl.href = url;
+    dl.download = "TIGER-" + r.receipt_no.replace(/[^A-Za-z0-9-]/g, "_") + ".jpg";
+    document.getElementById("acts").hidden = false;
+    const file = new File([blob], dl.download, { type: "image/jpeg" });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      const sh = document.getElementById("sh"); sh.hidden = false;
+      sh.onclick = () => navigator.share({ files: [file], title: "কৃতজ্ঞতা পত্র" }).catch(() => {});
+    }
+  } catch { box.textContent = "ছবি তৈরি করা গেল না। পেজটা আবার খুলুন।"; }
+})();
+</script>
+</body>
+</html>
