@@ -103,7 +103,7 @@ async function boot() {
 VIEWS.c_home = async () => {
   try {
     const [s, deps] = await Promise.all([rpc("my_summary"),
-      api("GET", "/rest/v1/deposits?select=id,amount_paise,deposit_date,note,status&order=deposit_date.desc,id.desc&limit=60")]);
+      api("GET", "/rest/v1/deposits?select=id,amount_paise,deposit_date,note,status&status=eq.confirmed&order=deposit_date.desc,id.desc&limit=60")]);
     screen(
       h("h2", null, "আমার হিসাব"),
       h("h3", null, "আমার কালেকশন"),
@@ -236,7 +236,7 @@ async function memberDetail(id) {
     const [s, prof, dons, deps] = await Promise.all([rpc("admin_member_summary", { p_id: id }),
       api("GET", "/rest/v1/profiles?select=id,full_name,phone,active&id=eq." + id),
       api("GET", "/rest/v1/donations?select=" + DON_SEL + "&collector_id=eq." + id + "&order=donation_date.desc,id.desc&limit=500"),
-      api("GET", "/rest/v1/deposits?select=*&collector_id=eq." + id + "&order=deposit_date.desc,id.desc&limit=200")]);
+      api("GET", "/rest/v1/deposits?select=*&status=eq.confirmed&collector_id=eq." + id + "&order=deposit_date.desc,id.desc&limit=200")]);
     const p = prof[0]; const reload = () => memberDetail(id);
     screen(h("button", { class: "sb", onclick: () => go("home") }, "← সবার হিসাব"),
       h("h2", null, p.full_name), h("div", { class: "hint" }, "WhatsApp: " + p.phone),
@@ -260,8 +260,8 @@ function depositItem(d, reload) {
       d.note ? h("div", { class: "s" }, d.note) : null,
       off ? null : h("div", { class: "small-btns" },
         h("button", { class: "sb", type: "button", onclick: () => editDeposit(d, reload) }, "সংশোধন"),
-        h("button", { class: "sb red", type: "button", onclick: () => confirmDlg("এই জমা (" + rupees(d.amount_paise) + ", " + fmtLong(d.deposit_date) + ") বাতিল করবেন?\nবাতিল করলে টাকাটা আবার সদস্যের 'বাকি' হিসাবে যোগ হবে।", "হ্যাঁ, বাতিল করুন",
-          async () => { await api("PATCH", "/rest/v1/deposits?id=eq." + d.id, { status: "cancelled" }); reload(); }, true) }, "বাতিল"))),
+        h("button", { class: "sb red", type: "button", onclick: () => confirmDlg("এই জমা (" + rupees(d.amount_paise) + ", " + fmtLong(d.deposit_date) + ") মুছে ফেলবেন?\nমুছলে টাকাটা আবার সদস্যের 'বাকি' হিসাবে যোগ হবে।", "হ্যাঁ, মুছে ফেলুন",
+          async () => { await api("PATCH", "/rest/v1/deposits?id=eq." + d.id, { status: "cancelled" }); reload(); }, true) }, "মুছুন"))),
     h("div", { class: "a", style: off ? "text-decoration:line-through;color:#888" : "color:#1e3a5f" }, rupees(d.amount_paise)));
 }
 
