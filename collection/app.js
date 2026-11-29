@@ -108,9 +108,9 @@ VIEWS.c_home = async () => {
       h("h2", null, "আমার হিসাব"),
       h("h3", null, "আমার কালেকশন"),
       h("div", { class: "grid" }, stat("এই সপ্তাহে (শনি–শুক্র)", s.coll_week), stat("এই মাসে", s.coll_month), stat("সর্বমোট", s.coll_total)),
-      h("h3", null, "Admin-কে জমা দিয়েছি"),
+      h("h3", null, "সভাপতি মহাশয়কে জমা দিয়েছি"),
       h("div", { class: "grid" }, stat("এই সপ্তাহে", s.dep_week, "dep"), stat("এই মাসে", s.dep_month, "dep"), stat("সর্বমোট", s.dep_total, "dep")),
-      h("div", { class: "due" }, h("div", null, h("div", { class: "n" }, "এখন জমা বাকি"), h("div", { class: "hint" }, "এই টাকা Admin-কে জমা দিতে হবে")), h("div", { class: "v" }, rupees(s.pending))),
+      h("div", { class: "due" }, h("div", null, h("div", { class: "n" }, "এখন জমা বাকি"), h("div", { class: "hint" }, "এই টাকা সভাপতি মহাশয় শ্রী পার্থ সারথী দাসকে জমা দিতে হবে")), h("div", { class: "v" }, rupees(s.pending))),
       h("h3", null, "জমার ইতিহাস"),
       deps.length ? h("div", { class: "list" }, deps.map(d => h("div", { class: "item" },
         h("div", null, h("div", { class: "n" }, fmtLong(d.deposit_date)), d.note ? h("div", { class: "s" }, d.note) : null),
@@ -206,7 +206,7 @@ VIEWS.c_list = async () => {
     const rows = await api("GET", "/rest/v1/donations?select=" + DON_SEL + "&order=created_at.desc&limit=300");
     screen(h("h2", null, "আমার সংগ্রহ করা দান"),
       rows.length ? h("div", { class: "list" }, rows.map(d => donationItem(d))) : h("div", { class: "empty" }, "এখনও কোনও দান যোগ করা হয়নি।"),
-      h("p", { class: "hint center" }, "ভুল হলে Admin-কে জানান। শুধু Admin সংশোধন করতে পারেন।"));
+      h("p", { class: "hint center" }, "ভুল হলে সভাপতি মহাশয়কে জানান। শুধু তিনিই সংশোধন করতে পারেন।"));
   } catch (e) { screen(failBox(e, () => go("list"))); }
 };
 
@@ -460,6 +460,23 @@ async function allDonations() {
     screen(h("button", { class: "sb", onclick: () => go("more") }, "← আরও"), h("h2", null, "সব দান (সর্বশেষ ৩০০টি)"),
       rows.length ? h("div", { class: "list" }, rows.map(d => donationItem(d, { admin: true, reload: allDonations, showCollector: true }))) : h("div", { class: "empty" }, "এখনও কোনও দান নেই।"));
   } catch (e) { screen(failBox(e, allDonations)); }
+}
+
+/* keep the field being typed in above the phone keyboard */
+document.addEventListener("focusin", ev => {
+  const t = ev.target;
+  if (!t.matches || !t.matches("input,textarea,select")) return;
+  setTimeout(() => { try { t.scrollIntoView({ block: "center", behavior: "smooth" }); } catch {} }, 350);
+});
+if (window.visualViewport) {
+  const vv = window.visualViewport;
+  const onVV = () => {
+    const kb = vv.height < window.innerHeight * 0.8;
+    document.body.classList.toggle("kb", kb);
+    const a = document.activeElement;
+    if (kb && a && a.matches && a.matches("input,textarea")) { try { a.scrollIntoView({ block: "center" }); } catch {} }
+  };
+  vv.addEventListener("resize", onVV);
 }
 
 boot();

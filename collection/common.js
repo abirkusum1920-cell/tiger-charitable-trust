@@ -7,7 +7,7 @@ function toEnDigits(s) { return String(s ?? "").replace(/[০-৯]/g, d => BN_DI
 function bnNum(n) { return Number(n).toLocaleString("bn-IN"); }
 function rupees(paise) {
   const p = Number(paise) || 0;
-  return "₹" + (p / 100).toLocaleString("bn-IN", { minimumFractionDigits: p % 100 ? 2 : 0, maximumFractionDigits: 2 });
+  return "₹" + (p / 100).toLocaleString("en-IN", { minimumFractionDigits: p % 100 ? 2 : 0, maximumFractionDigits: 2 });
 }
 function fmtLong(d) {
   if (!d) return "";
@@ -35,7 +35,7 @@ const ERR_BN = {
   DATE_INVALID: "তারিখ ঠিক নয়। আগামী দিনের তারিখ বা এক বছরের বেশি পুরনো তারিখ চলবে না।",
   NAME_REQUIRED: "দাতার নাম লিখুন।",
   POSSIBLE_DUPLICATE: "DUP",
-  NOT_MEMBER: "আপনার অ্যাকাউন্ট চালু নেই। Admin-এর সঙ্গে যোগাযোগ করুন।",
+  NOT_MEMBER: "আপনার অ্যাকাউন্ট চালু নেই। সভাপতি মহাশয়ের সঙ্গে যোগাযোগ করুন।",
   NOT_ADMIN: "এই কাজ শুধু Admin করতে পারেন।",
   MEMBER_EXISTS: "এই মোবাইল নম্বরে আগেই একজন সদস্য আছেন।",
   LOGIN_EXISTS: "এই নম্বরে আগেই লগইন তৈরি আছে।",
@@ -50,7 +50,7 @@ function errText(e) {
   const m = (e && (e.message || e.msg || e.error_description)) || "";
   for (const k in ERR_BN) if (m.includes(k) || (e && e.code === k)) return ERR_BN[k];
   if (/Invalid login credentials/i.test(m)) return "মোবাইল নম্বর/ইমেইল বা পাসওয়ার্ড ভুল।";
-  if (/banned/i.test(m)) return "এই অ্যাকাউন্ট বন্ধ করা আছে। Admin-এর সঙ্গে যোগাযোগ করুন।";
+  if (/banned/i.test(m)) return "এই অ্যাকাউন্ট বন্ধ করা আছে। সভাপতি মহাশয়ের সঙ্গে যোগাযোগ করুন।";
   if (e && e.offline) return "ইন্টারনেট সংযোগ নেই। একটু পরে আবার চেষ্টা করুন।";
   return "কিছু একটা সমস্যা হয়েছে। আবার চেষ্টা করুন।";
 }
