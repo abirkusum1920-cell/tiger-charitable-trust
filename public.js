@@ -123,5 +123,6 @@ members: [
 [119,"Dharani Saha","M",[]],
 [120,"SWARSATI MAL","F",[]],
 [121,"MADHUSUDAN DAS","M",[]],
-[122,"BASANTI DAS","F",[]]
+[122,"BASANTI DAS","F",[]],
+[123,"নরেশ মাহারাত","M",[]]
 ]};
