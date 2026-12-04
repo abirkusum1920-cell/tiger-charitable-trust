@@ -129,5 +129,6 @@ members: [
 [125,"SUMITRA GHOSH","F",[]],
 [126,"Sumitra Das","F",[]],
 [127,"মিনু দাস","F",[]],
-[128,"Madhai Das","M",[]]
+[128,"Madhai Das","M",[]],
+[129,"Nisho Dasi Kora","F",[]]
 ]};
