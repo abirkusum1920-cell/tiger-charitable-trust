@@ -135,5 +135,6 @@ members: [
 [131,"শকুন্তলা ডোম","F",[]],
 [132,"MANJU HAZRA","F",[]],
 [133,"Minati Bairagya","F",[]],
-[134,"Sandhya Bose","F",[]]
+[134,"Sandhya Bose","F",[]],
+[135,"বুদ্ধি ঘোষ","F",[]]
 ]};
