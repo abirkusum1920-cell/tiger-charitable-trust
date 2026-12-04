@@ -127,5 +127,6 @@ members: [
 [123,"নরেশ মাহারাত","M",[]],
 [124,"ARCHANA MAHARA","F",[]],
 [125,"SUMITRA GHOSH","F",[]],
-[126,"Sumitra Das","F",[]]
+[126,"Sumitra Das","F",[]],
+[127,"মিনু দাস","F",[]]
 ]};
