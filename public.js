@@ -133,5 +133,6 @@ members: [
 [129,"Nisho Dasi Kora","F",[]],
 [130,"Sanaka Das","F",[]],
 [131,"শকুন্তলা ডোম","F",[]],
-[132,"MANJU HAZRA","F",[]]
+[132,"MANJU HAZRA","F",[]],
+[133,"Minati Bairagya","F",[]]
 ]};
