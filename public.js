@@ -1,5 +1,5 @@
 window.TIGER_PUBLIC = {
-updated: "27/11/2026",
+updated: "4/12/2026",
 items: [],
 members: [
 [1,"বাসন্তী দাস","F",[]],
@@ -100,5 +100,6 @@ members: [
 [96,"ভাদু বাউরি","F",[]],
 [97,"রীতা বাউরী","F",[]],
 [98,"GOURI DAS","F",[]],
-[99,"Bhaja Birbanshi","F",[]]
+[99,"Bhaja Birbanshi","F",[]],
+[100,"বিলাসী আকুড়ে","F",[]]
 ]};
