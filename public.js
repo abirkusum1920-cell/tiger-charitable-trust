@@ -189,5 +189,6 @@ members: [
 [185,"PARUL HAZRA","F",[]],
 [186,"মুক্তিপদ হাজরা","M",[]],
 [187,"Shobha Bauri","F",[]],
-[188,"Niyati Badyakar","F",[]]
+[188,"Niyati Badyakar","F",[]],
+[189,"প্রানবতী সিং","F",[]]
 ]};
