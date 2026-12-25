@@ -188,5 +188,6 @@ members: [
 [184,"গঙ্গাধর ডোম","M",[]],
 [185,"PARUL HAZRA","F",[]],
 [186,"মুক্তিপদ হাজরা","M",[]],
-[187,"Shobha Bauri","F",[]]
+[187,"Shobha Bauri","F",[]],
+[188,"Niyati Badyakar","F",[]]
 ]};
