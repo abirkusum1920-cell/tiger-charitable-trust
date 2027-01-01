@@ -192,5 +192,6 @@ members: [
 [188,"Niyati Badyakar","F",[]],
 [189,"প্রানবতী সিং","F",[]],
 [190,"লখাই দাস","M",[]],
-[191,"JHARNA ANKUR","F",[]]
+[191,"JHARNA ANKUR","F",[]],
+[192,"Gita Bagdi","F",[]]
 ]};
